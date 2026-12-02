@@ -289,7 +289,7 @@
       "refersTo": "card",
       "description": "One card per committee, event or album; the whole card is the link.",
       "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"><span class=\"ds-card-initial\">W</span></div><div class=\"ds-card-body\"><h2><a href=\"#\" class=\"ds-card-link\">Website Committee</a></h2><p>Keeps cosmostue.nl running and builds new features for members.</p><span class=\"ds-card-more\">More about Website Committee <svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z\"/></svg></span></div></article>",
-      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-card{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:560px;background:#fff;border:1px solid var(--cosmos-blue-4);border-radius:.75rem;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease;font-family:'Open Sans',sans-serif}.ds-card:hover{border-color:var(--cosmos-blue-7);box-shadow:0 6px 18px -8px rgba(15,44,59,.25)}.ds-card:has(a:focus-visible){outline:2px solid var(--cosmos-blue-9);outline-offset:2px}.ds-card a:focus-visible{outline:none}.ds-card-media{background:var(--cosmos-blue-2);border-right:1px solid var(--cosmos-blue-3);transition:background-color .2s ease}.ds-card:hover .ds-card-media{background:var(--cosmos-blue-3)}.ds-card-initial{display:grid;place-items:center;aspect-ratio:1;font-family:Raleway,sans-serif;font-weight:800;font-size:4.5rem;color:var(--cosmos-blue-7)}.ds-card-body{display:flex;flex-direction:column;padding:1.25rem 1.25rem 1.375rem}.ds-card-body h2{margin:0 0 .5rem;font-family:Raleway,sans-serif;font-size:1.25rem;font-weight:800}.ds-card-link{color:var(--cosmos-blue-12);text-decoration:none}.ds-card-link::after{content:'';position:absolute;inset:0}.ds-card-body p{margin:0 0 1.25rem;font-size:.975rem;line-height:1.6;color:var(--cosmos-text-muted)}.ds-card-more{margin-top:auto;font-weight:600;font-size:.95rem;color:var(--cosmos-blue-11)}.ds-card-more svg{transition:transform .2s ease}.ds-card:hover .ds-card-more{color:var(--cosmos-blue-10)}.ds-card:hover .ds-card-more svg{transform:translateX(3px)}"
+      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-card{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:560px;background:#fff;border:1px solid var(--cosmos-blue-4);border-radius:.75rem;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease;font-family:Inter,sans-serif}.ds-card:hover{border-color:var(--cosmos-blue-7);box-shadow:0 6px 18px -8px rgba(15,44,59,.25)}.ds-card:has(a:focus-visible){outline:2px solid var(--cosmos-blue-9);outline-offset:2px}.ds-card a:focus-visible{outline:none}.ds-card-media{background:var(--cosmos-blue-2);border-right:1px solid var(--cosmos-blue-3);transition:background-color .2s ease}.ds-card:hover .ds-card-media{background:var(--cosmos-blue-3)}.ds-card-initial{display:grid;place-items:center;aspect-ratio:1;font-family:Raleway,sans-serif;font-weight:800;font-size:4.5rem;color:var(--cosmos-blue-7)}.ds-card-body{display:flex;flex-direction:column;padding:1.25rem 1.25rem 1.375rem}.ds-card-body h2{margin:0 0 .5rem;font-family:Raleway,sans-serif;font-size:1.25rem;font-weight:800}.ds-card-link{color:var(--cosmos-blue-12);text-decoration:none}.ds-card-link::after{content:'';position:absolute;inset:0}.ds-card-body p{margin:0 0 1.25rem;font-size:.975rem;line-height:1.6;color:var(--cosmos-text-muted)}.ds-card-more{margin-top:auto;font-weight:600;font-size:.95rem;color:var(--cosmos-blue-11)}.ds-card-more svg{transition:transform .2s ease}.ds-card:hover .ds-card-more{color:var(--cosmos-blue-10)}.ds-card:hover .ds-card-more svg{transform:translateX(3px)}"
     },
     {
       "name": "Page header",
@@ -297,7 +297,7 @@
       "refersTo": "page-title",
       "description": "Left-aligned page title with one lead sentence.",
       "html": "<header class=\"ds-header\"><h1>Committees</h1><p>Committees organise most of what happens at Cosmos. Find the one that fits you.</p></header>",
-      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-header{max-width:40rem}.ds-header h1{margin:0 0 .75rem;font-family:Raleway,sans-serif;font-size:2.25rem;font-weight:800;color:var(--cosmos-blue-12);text-wrap:balance}.ds-header p{margin:0;font-family:'Open Sans',sans-serif;font-size:1.125rem;line-height:1.6;color:var(--cosmos-text-muted)}"
+      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-header{max-width:40rem}.ds-header h1{margin:0 0 .75rem;font-family:Raleway,sans-serif;font-size:2.25rem;font-weight:800;color:var(--cosmos-blue-12);text-wrap:balance}.ds-header p{margin:0;font-family:Inter,sans-serif;font-size:1.125rem;line-height:1.6;color:var(--cosmos-text-muted)}"
     },
     {
       "name": "Primary button",
@@ -305,7 +305,7 @@
       "refersTo": "button-primary",
       "description": "Actions only (submit, save, register); shape still to be settled.",
       "html": "<button class=\"ds-btn-primary\">Save changes</button>",
-      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-btn-primary{background:var(--cosmos-blue-9);color:#fff;border:0;border-radius:.375rem;padding:.5rem 1.25rem;font-family:'Open Sans',sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .2s ease}.ds-btn-primary:hover{background:var(--cosmos-blue-10)}.ds-btn-primary:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px}"
+      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-btn-primary{background:var(--cosmos-blue-9);color:#fff;border:0;border-radius:.375rem;padding:.5rem 1.25rem;font-family:Inter,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .2s ease}.ds-btn-primary:hover{background:var(--cosmos-blue-10)}.ds-btn-primary:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px}"
     },
     {
       "name": "Text link",
@@ -313,7 +313,7 @@
       "refersTo": "link-more",
       "description": "Inline and card links in Link Blue.",
       "html": "<a class=\"ds-link\" href=\"#\">Read the GMM minutes</a>",
-      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-link{font-family:'Open Sans',sans-serif;color:var(--cosmos-blue-11);text-decoration:none}.ds-link:hover{color:var(--cosmos-blue-10)}.ds-link:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px;border-radius:2px}"
+      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-link{font-family:Inter,sans-serif;color:var(--cosmos-blue-11);text-decoration:none}.ds-link:hover{color:var(--cosmos-blue-10)}.ds-link:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px;border-radius:2px}"
     },
     {
       "name": "Navbar",
@@ -321,7 +321,7 @@
       "refersTo": "navbar",
       "description": "Fixed Cosmos Blue bar with white links; current page bold.",
       "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">COSMOS</span><a href=\"#\">Association</a><a href=\"#\" aria-current=\"page\">Committees</a><a href=\"#\">Events</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:1.25rem;background:#005274;padding:1rem 1.5rem;font-family:'Open Sans',sans-serif}.ds-nav-logo{font-family:Raleway,sans-serif;font-weight:800;color:#fff;margin-right:auto;letter-spacing:.05em}.ds-nav a{color:rgba(255,255,255,.65);text-decoration:none}.ds-nav a:hover{color:rgba(255,255,255,.85)}.ds-nav a[aria-current]{color:rgba(255,255,255,.9);font-weight:700}.ds-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+      "css": ".ds-nav{display:flex;align-items:center;gap:1.25rem;background:#005274;padding:1rem 1.5rem;font-family:Inter,sans-serif}.ds-nav-logo{font-family:Raleway,sans-serif;font-weight:800;color:#fff;margin-right:auto;letter-spacing:.05em}.ds-nav a{color:rgba(255,255,255,.65);text-decoration:none}.ds-nav a:hover{color:rgba(255,255,255,.85)}.ds-nav a[aria-current]{color:rgba(255,255,255,.9);font-weight:700}.ds-nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -329,7 +329,7 @@
     "overview": "The site works like a well-kept association notice board: everything has its own card, cards are easy to scan, and a visitor finds their committee, event or document without reading the whole page. It is friendly and orderly rather than flashy. Cosmos blue does the branding; the layout stays calm and predictable so the content (committees, events, photos, people) carries the personality.\n\nDensity is moderate: generous space around each card, compact text inside it. Pages lead with a plain heading and one sentence of context, then go straight into the content. Decoration is limited to the blue scale and one soft fade under the navbar on detail pages.",
     "keyCharacteristics": [
       "One brand colour, Cosmos blue, used as a 12-step scale for every tint, border and text shade.",
-      "Raleway (extra bold) for headings, Open Sans for everything else.",
+      "Raleway (extra bold) for headings, Inter for everything else.",
       "Flat cards with a thin pale-blue border; depth only appears on hover.",
       "The whole card is the link; navigation is text links, buttons are for actions.",
       "Left-aligned page headers with an intro line, not centred titles."
@@ -373,7 +373,7 @@
       "**Don't** add shadows at rest, translate cards on hover, or add gradients other than the navbar fade on detail pages.",
       "**Don't** use \"see more\" buttons for navigation.",
       "**Don't** centre page titles or set section titles in all caps.",
-      "**Don't** add new fonts or font weights beyond Raleway 700/800 and Open Sans 400/600."
+      "**Don't** add new fonts or font weights beyond Raleway 700/800 and Inter 400/600."
     ]
   }
 }

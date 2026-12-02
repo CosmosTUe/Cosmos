@@ -39,22 +39,22 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
   lead:
-    fontFamily: "Open Sans, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "Open Sans, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   card-text:
-    fontFamily: "Open Sans, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "0.975rem"
     fontWeight: 400
     lineHeight: 1.6
   link-label:
-    fontFamily: "Open Sans, sans-serif"
+    fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "0.95rem"
     fontWeight: 600
 rounded:
@@ -114,7 +114,7 @@ Density is moderate: generous space around each card, compact text inside it. Pa
 
 **Key Characteristics:**
 - One brand colour, Cosmos blue, used as a 12-step scale for every tint, border and text shade.
-- Raleway (extra bold) for headings, Open Sans for everything else.
+- Raleway (extra bold) for headings, Inter for everything else.
 - Flat cards with a thin pale-blue border; depth only appears on hover.
 - The whole card is the link; navigation is text links, buttons are for actions.
 - Left-aligned page headers with an intro line, not centred titles.
@@ -149,9 +149,9 @@ A single cool blue family over white, with warm-grey body text.
 ## Typography
 
 **Display Font:** Raleway (with sans-serif fallback)
-**Body Font:** Open Sans (with sans-serif fallback)
+**Body Font:** Inter (with the system font as fallback)
 
-**Character:** Raleway at 800 gives headings a confident, slightly geometric voice; Open Sans keeps long text neutral and readable. Both must be loaded from Google Fonts: Raleway 700 and 800, Open Sans 400 and 600. Poppins and Roboto are loaded today but unused, and should go.
+**Character:** Raleway at 800 gives headings a confident, slightly geometric voice; Inter keeps long text crisp and neutral, close to the system fonts people know from their phones but the same on every device. Both are loaded from Google Fonts: Raleway 700 and 800, Inter 400 and 600. Poppins and Roboto are loaded today but unused, and should go.
 
 ### Hierarchy
 - **Page title** (800, 2.25rem, 1.2; 1.875rem on phones): one per page, in Ink Blue, `text-wrap: balance`.
@@ -232,4 +232,4 @@ The core of the site: one card per committee, event, album or document.
 - **Don't** add shadows at rest, translate cards on hover, or add gradients other than the navbar fade on detail pages.
 - **Don't** use "see more" buttons for navigation.
 - **Don't** centre page titles or set section titles in all caps.
-- **Don't** add new fonts or font weights beyond Raleway 700/800 and Open Sans 400/600.
+- **Don't** add new fonts or font weights beyond Raleway 700/800 and Inter 400/600.

@@ -26,6 +26,8 @@
                <li><a class="dropdown-item" href="{% url 'cosmos_core:wellbeing' %}">Well-being</a></li>
              </ul>
           </li>
+          {% url 'boards_overview' as boards_link %}
+          <a class="nav-link {% if request.path == boards_link %}active-nav-link{% endif %}" href="{{ boards_link }}">Boards</a>
           {% url 'cosmos_events:events-list' as events_link %}
           <a class="nav-link {% if request.path == events_link %}active-nav-link{% endif %}" href="{{ events_link }}">Events</a>
           {% url 'cosmos_core:news-list' as news_link %}

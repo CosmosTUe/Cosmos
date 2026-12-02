@@ -196,7 +196,7 @@ Flat by default. Surfaces are separated by thin blue borders and the tint of the
 
 ## Shapes
 
-Gently rounded rectangles. Cards use 12px corners (0.75rem) and clip their images to them. Images inside cards are square (1:1, `object-fit: cover`); committee art is being redrawn as squares to match. Committees without a photo show their initial, large, in Hover Border blue on the Mist panel, instead of a placeholder image.
+Gently rounded rectangles. Cards use 12px corners (0.75rem) and clip their images to them. Images inside cards are square (1:1, `object-fit: cover`); committee art is being redrawn as squares to match. The exception is group photos (boards), which keep their 3:2 shape and sit on top of the card, so nobody gets cropped out. Committees without a photo show their initial, large, in Hover Border blue on the Mist panel, instead of a placeholder image.
 
 ## Components
 

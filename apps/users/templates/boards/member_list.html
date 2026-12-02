@@ -1,0 +1,10 @@
+{% if board.member_roles %}
+    <ul class="board-members">
+        {% for name, role in board.member_roles %}
+            <li>
+                <span class="board-member-name">{{ name }}</span>
+                {% if role %}<span class="board-member-role">{{ role }}</span>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

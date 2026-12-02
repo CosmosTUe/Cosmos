@@ -1,3 +1,5 @@
+import re
+
 from django.contrib.auth.models import Group
 from django.db import models
 from django_better_admin_arrayfield.models.fields import ArrayField
@@ -37,6 +39,24 @@ class Board(models.Model):
 
     def __str__(self):
         return f"{self.name}: {self.description}"
+
+    @property
+    def title(self):
+        """The display name without the years in brackets: "15th Board (2025-2026)" becomes "15th Board"."""
+        return re.sub(r"\s*\([^)]*\)\s*$", "", self.display_name)
+
+    @property
+    def years(self):
+        return f"{self.period_from.year}\u2013{self.period_to.year}"
+
+    @property
+    def member_roles(self):
+        """Members as (name, role) pairs: "Ada Lovelace (Chairperson)" becomes ("Ada Lovelace", "Chairperson")."""
+        pairs = []
+        for member in self.members:
+            match = re.fullmatch(r"(.*?)\s*\(([^)]*)\)", member.strip())
+            pairs.append((match.group(1), match.group(2)) if match else (member.strip(), ""))
+        return pairs
 
     @property
     def name(self):

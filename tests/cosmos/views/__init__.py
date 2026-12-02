@@ -1,3 +1,4 @@
+from .boards import BoardModelTest, BoardOverviewTest
 from .committees import CommitteeOverviewTest, CommitteeSubpageTest
 from .gmm_view import FileObjectStrTest, GMMViewsTestAdminLoggedIn, GMMViewsTestLoggedOut, GMMViewsTestMemberLoggedIn
 from .index import DoorSensorTest
@@ -19,6 +20,8 @@ from .photo_view import (
 from .sitemap import SitemapTest
 
 __all__ = [
+    "BoardModelTest",
+    "BoardOverviewTest",
     "CommitteeOverviewTest",
     "CommitteeSubpageTest",
     "CurrentPermissionNamesTest",

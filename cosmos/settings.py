@@ -131,6 +131,7 @@ PIPELINE = {
                 "cosmos/css/about.css",
                 "cosmos/css/wellbeing.css",
                 "cosmos/css/committees.css",
+                "cosmos/css/boards.css",
                 "cosmos_events/css/events.css",
                 "cosmos_events/css/carousel.css",
             ],

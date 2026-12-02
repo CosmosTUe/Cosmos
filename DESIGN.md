@@ -59,6 +59,7 @@ typography:
     fontWeight: 600
 rounded:
   card: "0.75rem"
+  control: "0.5rem"
 spacing:
   card-padding: "1.25rem"
   grid-gap: "1.5rem"
@@ -96,8 +97,16 @@ components:
   button-primary:
     backgroundColor: "{colors.blue-9}"
     textColor: "{colors.surface}"
+    rounded: "{rounded.control}"
   button-primary-hover:
     backgroundColor: "{colors.blue-10}"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.blue-11}"
+    rounded: "{rounded.control}"
+  button-secondary-hover:
+    backgroundColor: "{colors.blue-3}"
+    textColor: "{colors.blue-12}"
 ---
 
 # Design System: Cosmos
@@ -151,7 +160,7 @@ A single cool blue family over white, with warm-grey body text.
 **Display Font:** Raleway (with sans-serif fallback)
 **Body Font:** Inter (with the system font as fallback)
 
-**Character:** Raleway at 800 gives headings a confident, slightly geometric voice; Inter keeps long text crisp and neutral, close to the system fonts people know from their phones but the same on every device. Both are loaded from Google Fonts: Raleway 700 and 800, Inter 400 and 600. Poppins and Roboto are loaded today but unused, and should go.
+**Character:** Raleway at 800 gives headings a confident, slightly geometric voice; Inter keeps long text crisp and neutral, close to the system fonts people know from their phones but the same on every device. Both are loaded from Google Fonts: Raleway 700 and 800, Inter 400 and 600, and nothing else.
 
 ### Hierarchy
 - **Page title** (800, 2.25rem, 1.2; 1.875rem on phones): one per page, in Ink Blue, `text-wrap: balance`.
@@ -165,7 +174,7 @@ A single cool blue family over white, with warm-grey body text.
 ### Named Rules
 **The Real Heading Rule.** Use heading levels for structure, not size: one `h1` per page, `h2` for cards or sections. Size comes from the role above, never from picking `h5` because it looks right.
 
-**The No Global Paragraph Rule.** Paragraphs are 1rem with no top margin. The old site-wide rule (`p { margin-top: 2em; font-size: 18px }`) is legacy; new components must not depend on it and it will be removed.
+**The No Global Paragraph Rule.** Paragraphs are 1rem with no top margin and Bootstrap's 1rem bottom margin. Components that need other spacing set it themselves; there is no site-wide paragraph rule.
 
 ## Layout
 
@@ -206,11 +215,14 @@ The core of the site: one card per committee, event, album or document.
 
 ### Buttons
 - **Use:** for actions only (submit, save, register, delete). Moving to another page is a link or a card, not a button. The "see more" buttons on old pages go.
-- **Primary:** Cosmos Blue background, white text; Bright Cosmos Blue on hover.
-- **Shape:** not settled yet. The old pages use Bootstrap's default and the committee detail page a pill; the global-fixes PR picks one.
+- **Shape:** rounded rectangle, 8px corners (0.5rem), 600 weight, on every button. Form fields use the same corners.
+- **Primary** (`btn-primary`): Cosmos Blue background, white text; Bright Cosmos Blue on hover.
+- **Secondary** (`btn-secondary`, for Cancel, Back, Close): white with Link Blue text and a Soft Rule border; Pale Wash on hover.
+- **On a Cosmos Blue panel** (the login, register and admin forms): the primary button turns white with Ink Blue text, secondary buttons are outlined in white, and links are Hairline Blue and underlined.
+- **Focus:** a 4px ring of Cosmos Blue at 25%.
 
 ### Page header
-- Page title, then one lead sentence in Slate. No centred `h2` with `w-75 mx-auto`, no all-caps section titles.
+- `<header class="page-header">` with an `h1` and one `p` lead sentence in Slate. No centred `h2` with `w-75 mx-auto`, no all-caps section titles.
 
 ### Navigation
 - Fixed bar in Cosmos Blue, white logo on the left, white links; the current page in bold and not clickable. Collapses to a menu button below 768px.
@@ -221,14 +233,14 @@ The core of the site: one card per committee, event, album or document.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every colour from `--cosmos-blue-1` to `--cosmos-blue-12`, `--black` (body text; the global-fixes PR renames it `--cosmos-text`) or `--cosmos-text-muted`.
+- **Do** take every colour from `--cosmos-blue-1` to `--cosmos-blue-12`, `--cosmos-text`, `--cosmos-text-muted` or `--cosmos-surface`. They are defined once, in `core.css`.
 - **Do** make the whole card the click target with one stretched title link.
 - **Do** give every list an empty state written as a plain sentence ("No committees to show yet.").
 - **Do** use square images in cards, and the initial fallback when there's no image.
 - **Do** check new pages at 390px, 768px and 1280px wide.
 
 ### Don't:
-- **Don't** use Bootstrap's default blue (`#0d6efd`), `--light-blue` or `#124265`; they're replaced by the scale.
+- **Don't** use Bootstrap's default blue (`#0d6efd`) or the old `--blue`, `--link-blue`, `--light-blue` and `#124265`; they're replaced by the scale, and `core.css` already restyles Bootstrap's primary classes.
 - **Don't** add shadows at rest, translate cards on hover, or add gradients other than the navbar fade on detail pages.
 - **Don't** use "see more" buttons for navigation.
 - **Don't** centre page titles or set section titles in all caps.

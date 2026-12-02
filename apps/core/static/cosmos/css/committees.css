@@ -1,51 +1,8 @@
-/* Cosmos blue as a 12-step scale (Radix Colors layout): 1-2 backgrounds, 3-5 component fills,
-   6-8 borders, 9-10 solid (9 is the brand blue, 10 its hover), 11-12 text. */
-:root {
-    --cosmos-blue-1: #fafdff;
-    --cosmos-blue-2: #f3f8fc;
-    --cosmos-blue-3: #e7f1f8;
-    --cosmos-blue-4: #d9e9f3;
-    --cosmos-blue-5: #c8deed;
-    --cosmos-blue-6: #b1cfe3;
-    --cosmos-blue-7: #8fb8d3;
-    --cosmos-blue-8: #5f97bb;
-    --cosmos-blue-9: #005274;
-    --cosmos-blue-10: #0e6e9e;
-    --cosmos-blue-11: #135f85;
-    --cosmos-blue-12: #0f2c3b;
-    --cosmos-text-muted: #5b6770;
-}
-
 /* Committees overview page */
 
 .committees-overview {
     padding-block: 2.5rem 3rem;
-    color: var(--black);
-}
-
-.committees-overview ::selection {
-    background: var(--cosmos-blue-5);
-    color: var(--cosmos-blue-12);
-}
-
-.committees-overview-header {
-    max-width: 40rem;
-    margin-bottom: 2.25rem;
-}
-
-.committees-overview-header h1 {
-    font-size: 2.25rem;
-    font-weight: 800;
-    color: var(--cosmos-blue-12);
-    margin-bottom: 0.75rem;
-    text-wrap: balance;
-}
-
-.committees-overview-header p {
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--cosmos-text-muted);
+    color: var(--cosmos-text);
 }
 
 /* Card: square image on the left, text on the right. The title link stretches over the
@@ -55,9 +12,9 @@
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     height: 100%;
-    background: var(--white);
+    background: var(--cosmos-surface);
     border: 1px solid var(--cosmos-blue-4);
-    border-radius: 0.75rem;
+    border-radius: var(--cosmos-radius-card);
     overflow: hidden;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -168,10 +125,6 @@
         padding-block: 1.75rem 2.5rem;
     }
 
-    .committees-overview-header h1 {
-        font-size: 1.875rem;
-    }
-
     .committee-card {
         grid-template-columns: 6.5rem minmax(0, 1fr);
     }
@@ -201,20 +154,20 @@
 .committee-detail-band {
     margin-top: -6rem;
     padding-top: 6rem;
-    background: linear-gradient(to bottom, var(--cosmos-blue-3) 0, var(--white) 26rem);
+    background: linear-gradient(to bottom, var(--cosmos-blue-3) 0, var(--cosmos-surface) 26rem);
 }
 
 .committee-detail-page {
     padding-block: 3rem 3.5rem;
-    color: var(--black);
+    color: var(--cosmos-text);
 }
 
 .committee-detail {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    background: var(--white);
+    background: var(--cosmos-surface);
     border: 1px solid var(--cosmos-blue-4);
-    border-radius: 0.75rem;
+    border-radius: var(--cosmos-radius-card);
     overflow: hidden;
 }
 

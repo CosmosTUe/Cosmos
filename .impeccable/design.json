@@ -305,7 +305,7 @@
       "refersTo": "button-primary",
       "description": "Actions only (submit, save, register); shape still to be settled.",
       "html": "<button class=\"ds-btn-primary\">Save changes</button>",
-      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-btn-primary{background:var(--cosmos-blue-9);color:#fff;border:0;border-radius:.375rem;padding:.5rem 1.25rem;font-family:Inter,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .2s ease}.ds-btn-primary:hover{background:var(--cosmos-blue-10)}.ds-btn-primary:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px}"
+      "css": ":host{--cosmos-blue-2:#f3f8fc;--cosmos-blue-3:#e7f1f8;--cosmos-blue-4:#d9e9f3;--cosmos-blue-7:#8fb8d3;--cosmos-blue-9:#005274;--cosmos-blue-10:#0e6e9e;--cosmos-blue-11:#135f85;--cosmos-blue-12:#0f2c3b;--cosmos-text-muted:#5b6770}.ds-btn-primary{background:var(--cosmos-blue-9);color:#fff;border:0;border-radius:.5rem;padding:.5rem 1.25rem;font-family:Inter,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color .2s ease}.ds-btn-primary:hover{background:var(--cosmos-blue-10)}.ds-btn-primary:focus-visible{outline:2px solid var(--cosmos-blue-9);outline-offset:2px}"
     },
     {
       "name": "Text link",
@@ -352,7 +352,7 @@
       },
       {
         "name": "The No Global Paragraph Rule",
-        "body": "Paragraphs are 1rem with no top margin. The old site-wide rule (`p { margin-top: 2em; font-size: 18px }`) is legacy; new components must not depend on it and it will be removed.",
+        "body": "Paragraphs are 1rem with no top margin and Bootstrap's 1rem bottom margin. Components that need other spacing set it themselves; there is no site-wide paragraph rule.",
         "section": "typography"
       },
       {
@@ -362,7 +362,7 @@
       }
     ],
     "dos": [
-      "**Do** take every colour from `--cosmos-blue-1` to `--cosmos-blue-12`, `--black` (body text; the global-fixes PR renames it `--cosmos-text`) or `--cosmos-text-muted`.",
+      "**Do** take every colour from `--cosmos-blue-1` to `--cosmos-blue-12`, `--cosmos-text`, `--cosmos-text-muted` or `--cosmos-surface`. They are defined once, in `core.css`.",
       "**Do** make the whole card the click target with one stretched title link.",
       "**Do** give every list an empty state written as a plain sentence (\"No committees to show yet.\").",
       "**Do** use square images in cards, and the initial fallback when there's no image.",

@@ -1,12 +1,24 @@
-@import "https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700";
+/* Design tokens (see DESIGN.md). Cosmos blue as a 12-step scale: 1-2 backgrounds,
+   3-5 fills, 6-8 borders, 9-10 solid (9 is the brand blue, 10 its hover), 11-12 text. */
 :root {
-    --link-blue: #0d6efd;
-    --link-blue-hover: #67a4ff;
-    --blue: #005274;
-    --blue-hover: #0e6e9e;
-    --black: #454545;
-    --white: #ffffff;
-    --light-blue: #f5faff;
+    --cosmos-blue-1: #fafdff;
+    --cosmos-blue-2: #f3f8fc;
+    --cosmos-blue-3: #e7f1f8;
+    --cosmos-blue-4: #d9e9f3;
+    --cosmos-blue-5: #c8deed;
+    --cosmos-blue-6: #b1cfe3;
+    --cosmos-blue-7: #8fb8d3;
+    --cosmos-blue-8: #5f97bb;
+    --cosmos-blue-9: #005274;
+    --cosmos-blue-10: #0e6e9e;
+    --cosmos-blue-11: #135f85;
+    --cosmos-blue-12: #0f2c3b;
+    --cosmos-text: #454545;
+    --cosmos-text-muted: #5b6770;
+    --cosmos-surface: #ffffff;
+    --cosmos-focus-ring: 0 0 0 0.25rem rgba(0, 82, 116, 0.25);
+    --cosmos-radius-card: 0.75rem;
+    --cosmos-radius-control: 0.5rem;
 }
 
 html {
@@ -16,8 +28,13 @@ html {
 body {
     height: 100%;
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--black);
-    background: var(--white);
+    color: var(--cosmos-text);
+    background: var(--cosmos-surface);
+}
+
+::selection {
+    background: var(--cosmos-blue-5);
+    color: var(--cosmos-blue-12);
 }
 
 h1,
@@ -29,47 +46,231 @@ h6 {
     font-family: "Raleway", sans-serif;
 }
 
-p {
-    margin-top: 2em;
-    font-size: 18px;
-}
-p#home-about-first {
-    margin-top: 0;
-}
-
 a {
     text-decoration: none;
-    color: var(--link-blue);
+    color: var(--cosmos-blue-11);
 }
 
 a:hover {
     text-decoration: none;
-    color: var(--link-blue-hover);
+    color: var(--cosmos-blue-10);
 }
 
-.bg-cosmos-primary {
-    background-color: var(--blue)!important;
+/* Bootstrap's "primary" in Cosmos blue, so plain Bootstrap classes match the design guide */
+.bg-cosmos-primary,
+.bg-primary {
+    background-color: var(--cosmos-blue-9) !important;
 }
 
+.text-primary {
+    color: var(--cosmos-blue-11) !important;
+}
+
+.border-primary {
+    border-color: var(--cosmos-blue-9) !important;
+}
+
+/* Buttons: one shape everywhere, rounded like the cards but a step smaller */
+.btn {
+    border-radius: var(--cosmos-radius-control);
+    font-weight: 600;
+}
+
+.btn:focus {
+    box-shadow: var(--cosmos-focus-ring);
+}
+
+.btn-primary,
 .btn-cosmos-primary {
-    color: var(--white);
-    background-color: var(--blue)!important;
+    color: var(--cosmos-surface);
+    background-color: var(--cosmos-blue-9);
+    border-color: var(--cosmos-blue-9);
 }
 
-.btn-cosmos-primary:hover {
-    color: var(--white);
-    background-color: var(--blue-hover)!important;
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-cosmos-primary:hover,
+.btn-cosmos-primary:focus,
+.btn-cosmos-primary:active {
+    color: var(--cosmos-surface);
+    background-color: var(--cosmos-blue-10);
+    border-color: var(--cosmos-blue-10);
 }
 
+.btn-primary:focus,
+.btn-primary:active:focus,
+.btn-cosmos-primary:focus {
+    box-shadow: var(--cosmos-focus-ring);
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+    background-color: var(--cosmos-blue-8);
+    border-color: var(--cosmos-blue-8);
+}
+
+/* Secondary actions (Cancel, Back, Close): quiet outline in the same blue */
+.btn-secondary,
+.btn-outline-primary,
 .btn-cosmos-outline-primary {
-    color: var(--blue);
-    border-color: var(--blue);
+    color: var(--cosmos-blue-11);
+    background-color: var(--cosmos-surface);
+    border-color: var(--cosmos-blue-6);
 }
 
-.btn-cosmos-outline-primary:hover {
-    color: var(--white);
-    background-color: var(--blue);
-    border-color: var(--blue);
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-cosmos-outline-primary:hover,
+.btn-cosmos-outline-primary:focus {
+    color: var(--cosmos-blue-12);
+    background-color: var(--cosmos-blue-3);
+    border-color: var(--cosmos-blue-7);
+}
+
+.btn-secondary:focus,
+.btn-secondary:active:focus,
+.btn-outline-primary:focus {
+    box-shadow: var(--cosmos-focus-ring);
+}
+
+/* Controls on a Cosmos-blue panel (login, register and the admin forms sit on one):
+   the primary button turns white so it stands out from the panel, links turn light. */
+.bg-cosmos-primary a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item),
+.bg-cosmos-primary .text-primary {
+    color: var(--cosmos-blue-4) !important;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.bg-cosmos-primary a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):hover {
+    color: var(--cosmos-surface) !important;
+}
+
+.bg-cosmos-primary .btn-primary,
+.bg-cosmos-primary .btn-cosmos-primary {
+    color: var(--cosmos-blue-12);
+    background-color: var(--cosmos-surface);
+    border-color: var(--cosmos-surface);
+}
+
+.bg-cosmos-primary .btn-primary:hover,
+.bg-cosmos-primary .btn-primary:focus,
+.bg-cosmos-primary .btn-primary:active,
+.bg-cosmos-primary .btn-cosmos-primary:hover {
+    color: var(--cosmos-blue-12);
+    background-color: var(--cosmos-blue-3);
+    border-color: var(--cosmos-blue-3);
+}
+
+.bg-cosmos-primary .btn-secondary,
+.bg-cosmos-primary .btn-outline-primary {
+    color: var(--cosmos-surface);
+    background-color: transparent;
+    border-color: var(--cosmos-blue-7);
+}
+
+.bg-cosmos-primary .btn-secondary:hover,
+.bg-cosmos-primary .btn-secondary:focus,
+.bg-cosmos-primary .btn-outline-primary:hover {
+    color: var(--cosmos-surface);
+    background-color: var(--cosmos-blue-10);
+    border-color: var(--cosmos-blue-6);
+}
+
+.bg-cosmos-primary .btn:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.4);
+}
+
+/* Form controls */
+.form-control,
+.form-select {
+    border-color: var(--cosmos-blue-6);
+    border-radius: var(--cosmos-radius-control);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--cosmos-blue-8);
+    box-shadow: var(--cosmos-focus-ring);
+}
+
+.form-check-input:checked {
+    background-color: var(--cosmos-blue-9);
+    border-color: var(--cosmos-blue-9);
+}
+
+/* Other Bootstrap components that default to Bootstrap blue */
+.nav-pills .nav-link {
+    border-radius: var(--cosmos-radius-control);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.list-group-item.active,
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: var(--cosmos-blue-9);
+    border-color: var(--cosmos-blue-9);
+}
+
+.page-link {
+    color: var(--cosmos-blue-11);
+}
+
+.page-item.active .page-link {
+    background-color: var(--cosmos-blue-9);
+    border-color: var(--cosmos-blue-9);
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--cosmos-blue-11);
+    background-color: var(--cosmos-blue-2);
+}
+
+.accordion-button:focus {
+    border-color: var(--cosmos-blue-7);
+    box-shadow: var(--cosmos-focus-ring);
+}
+
+.modal-content,
+.dropdown-menu,
+.alert {
+    border-radius: var(--cosmos-radius-control);
+}
+
+/* Page header: left-aligned title with one intro sentence (see DESIGN.md "Page header") */
+.page-header {
+    max-width: 40rem;
+    margin-bottom: 2.25rem;
+}
+
+.page-header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--cosmos-blue-12);
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--cosmos-text-muted);
+}
+
+@media (max-width: 575.98px) {
+    .page-header h1 {
+        font-size: 1.875rem;
+    }
 }
 
 .btn-over-stretched {
@@ -128,10 +329,9 @@ a:hover {
 .section-title h2 {
     font-size: 32px;
     font-weight: 800;
-    text-transform: uppercase;
     margin-bottom: 20px;
     padding-bottom: 0;
-    color: #124265;
+    color: var(--cosmos-blue-12);
 }
 
 .stat-box span {
@@ -142,7 +342,7 @@ a:hover {
 }
 
 .section-bg {
-    background-color: var(--light-blue);
+    background-color: var(--cosmos-blue-2);
 }
 
 footer img {
@@ -150,20 +350,20 @@ footer img {
 }
 
 footer .social-links a:hover {
-    background: var(--blue-hover);
-    color: var(--white);
+    background: var(--cosmos-blue-10);
+    color: var(--cosmos-surface);
     text-decoration: none;
 }
 
 .social-links a {
     font-size: 18px;
     display: inline-block;
-    color: var(--white);
-    background: var(--blue);
+    color: var(--cosmos-surface);
+    background: var(--cosmos-blue-9);
     line-height: 1;
     padding: 8px 0 6px 0;
     margin-right: 4px;
-    border-radius: 5px;
+    border-radius: var(--cosmos-radius-control);
     width: 36px;
     height: 36px;
 }

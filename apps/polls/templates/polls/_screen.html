@@ -1,0 +1,29 @@
+<div class="poll-screen">
+    <aside class="poll-screen-join">
+        <div id="poll-qr" class="poll-qr" aria-label="QR code to join the vote"></div>
+        <p class="poll-screen-url">{{ join_url }}</p>
+        {% if room.require_code %}
+            <p class="poll-screen-code-label">Code</p>
+            <p class="poll-screen-code">{{ code|slice:":3" }} {{ code|slice:"3:" }}</p>
+            <p class="poll-screen-code-left">changes in <span id="poll-code-left">{{ seconds_left }}</span>s</p>
+        {% endif %}
+        {% if not room.is_open %}<p class="poll-screen-closed">Room closed</p>{% endif %}
+    </aside>
+    <main class="poll-screen-main">
+        <p class="poll-screen-room">{{ room.name }}</p>
+        {% if question %}
+            <h1 class="poll-screen-question">{{ question.title }}</h1>
+            {% if question.description %}<p class="poll-screen-description">{{ question.description|linebreaksbr }}</p>{% endif %}
+            {% if results %}
+                {% include "polls/_results.html" %}
+            {% else %}
+                <p class="poll-screen-count">{{ ballots }}</p>
+                <p class="poll-screen-count-label">
+                    vote{{ ballots|pluralize }} cast{% if question.state == "open" %}, voting is open{% elif question.state == "closed" %}, voting closed{% endif %}
+                </p>
+            {% endif %}
+        {% else %}
+            <h1 class="poll-screen-question">Scan to join the vote</h1>
+        {% endif %}
+    </main>
+</div>

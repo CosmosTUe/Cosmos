@@ -1,0 +1,53 @@
+{% if not room.is_open %}
+    <div class="poll-card poll-waiting">
+        <p class="poll-status">The room is closed.</p>
+    </div>
+{% elif not question %}
+    <div class="poll-card poll-waiting">
+        <p class="poll-status">Waiting for the first question…</p>
+        <p class="poll-muted">Keep this page open. Questions appear here by themselves.</p>
+    </div>
+{% else %}
+    <article class="poll-card">
+        <h2 class="poll-question-title">{{ question.title }}</h2>
+        {% if question.description %}<p class="poll-question-description">{{ question.description|linebreaksbr }}</p>{% endif %}
+        <p class="poll-tag">
+            {% if question.anonymous %}Anonymous vote. Nobody, not even the board, can see what you chose.{% else %}Not anonymous: your name is shown with your answer.{% endif %}
+        </p>
+
+        {% if question.state == "open" %}
+            {% for ballot in pending %}
+                <form method="post" action="{% url 'polls:vote' room.slug %}" class="poll-ballot">
+                    {% csrf_token %}
+                    <input type="hidden" name="question" value="{{ question.pk }}">
+                    <input type="hidden" name="member" value="{{ ballot.member.pk }}">
+                    {% if ballots|length > 1 %}
+                        <h3 class="poll-ballot-for">
+                            {% if ballot.is_self %}Your own vote{% else %}Proxy vote for {{ ballot.member.get_full_name|default:ballot.member.username }}{% endif %}
+                        </h3>
+                    {% endif %}
+                    {% include "polls/_fields.html" %}
+                    <button class="btn btn-primary poll-submit" type="submit"
+                            onclick="return confirm('Submit this ballot? You cannot change it afterwards.')">Submit ballot</button>
+                    <p class="poll-muted poll-final-note">Once submitted, a ballot cannot be changed.</p>
+                </form>
+            {% endfor %}
+            {% for ballot in ballots %}
+                {% if ballot.cast %}
+                    <p class="poll-done">
+                        {% if ballot.is_self %}Your vote is in.{% else %}The proxy vote for {{ ballot.member.get_full_name|default:ballot.member.username }} is in.{% endif %}
+                    </p>
+                {% endif %}
+            {% endfor %}
+            {% if not pending %}<p class="poll-muted">Results are shown once the board closes the vote.</p>{% endif %}
+        {% elif question.state == "closed" %}
+            {% if results %}
+                {% include "polls/_results.html" %}
+            {% else %}
+                <p class="poll-status">Voting has closed. Results will be shown shortly.</p>
+            {% endif %}
+        {% else %}
+            <p class="poll-status">This question has not opened yet.</p>
+        {% endif %}
+    </article>
+{% endif %}

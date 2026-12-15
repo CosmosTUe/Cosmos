@@ -1,0 +1,7 @@
+{% if messages %}
+    <div class="poll-messages" role="status">
+        {% for message in messages %}
+            <p class="poll-message poll-message-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}

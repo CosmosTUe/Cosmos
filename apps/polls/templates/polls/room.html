@@ -1,0 +1,69 @@
+{% extends "subpage.html" %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page poll-narrow">
+        <header class="poll-room-header">
+            <h1>{{ room.name }}</h1>
+            <p>Signed in as {{ request.user.get_full_name|default:request.user.username }}</p>
+        </header>
+        {% include "polls/_messages.html" %}
+        <div id="poll-panel" data-version="{{ version }}" aria-live="polite">
+            {% include "polls/_panel.html" %}
+        </div>
+    </div>
+    <script>
+        (function () {
+            var panel = document.getElementById("poll-panel");
+            var stateUrl = "{% url 'polls:room_state' room.slug %}";
+            var panelUrl = "{% url 'polls:room_panel' room.slug %}";
+            var busy = false;
+            function editing() {
+                // Never swap the panel away while someone is filling in a ballot.
+                return panel.querySelector("form[data-dirty='1']") !== null;
+            }
+            panel.addEventListener("input", function (e) {
+                var form = e.target.closest("form");
+                if (form) form.dataset.dirty = "1";
+                var grid = e.target.closest(".poll-grid[data-column-limit]");
+                if (grid) limitGrid(grid);
+            });
+            // Grid with a per-option limit (e.g. each position to one candidate): grey out options already used up.
+            function limitGrid(grid) {
+                var limit = +grid.dataset.columnLimit;
+                var selects = grid.querySelectorAll("select");
+                var used = {};
+                selects.forEach(function (s) { if (s.value) used[s.value] = (used[s.value] || 0) + 1; });
+                selects.forEach(function (s) {
+                    Array.prototype.forEach.call(s.options, function (o) {
+                        if (!o.value) return;
+                        o.disabled = o.value !== s.value && (used[o.value] || 0) >= limit;
+                    });
+                });
+            }
+            function check() {
+                if (busy || document.hidden) return;
+                busy = true;
+                fetch(stateUrl, {credentials: "same-origin"})
+                    .then(function (r) { return r.json(); })
+                    .then(function (state) {
+                        if (state.version === panel.dataset.version || editing()) return;
+                        return fetch(panelUrl, {credentials: "same-origin"}).then(function (r) {
+                            var version = r.headers.get("X-Poll-Version");
+                            return r.text().then(function (html) {
+                                panel.innerHTML = html;
+                                panel.dataset.version = version;
+                                var old = document.querySelector(".poll-messages");
+                                if (old) old.remove();
+                            });
+                        });
+                    })
+                    .catch(function () {})
+                    .finally(function () { busy = false; });
+            }
+            setInterval(check, 2000);
+            document.addEventListener("visibilitychange", check);
+        })();
+    </script>
+{% endblock %}

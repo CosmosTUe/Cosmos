@@ -1,0 +1,32 @@
+{% extends "subpage.html" %}
+
+{% block title %}Question templates{% endblock %}
+
+{% block content %}
+    <div class="container poll-page">
+        <header class="page-header">
+            <h1>Question templates</h1>
+            <p>Questions you reuse. Add one to a room from the room's control page, then adjust it there.</p>
+        </header>
+        {% include "polls/_messages.html" %}
+        <p><a class="btn btn-primary" href="{% url 'polls:template_new' %}">New template</a></p>
+        {% for t in templates %}
+            <article class="poll-card">
+                <div class="poll-control-head">
+                    <div>
+                        <h2 class="poll-question-title">{{ t.title }}</h2>
+                        <p class="poll-muted">{{ t.get_kind_display }} · {% if t.anonymous %}anonymous{% else %}named{% endif %}{% if t.options %} · {{ t.options|join:" / " }}{% endif %}</p>
+                    </div>
+                </div>
+                <form method="post" class="poll-control-actions">
+                    {% csrf_token %}
+                    <a class="btn btn-secondary" href="{% url 'polls:template_edit' t.pk %}">Edit</a>
+                    <button class="btn btn-secondary" name="template" value="{{ t.pk }}"
+                            onclick="return confirm('Delete this template?')">Delete</button>
+                </form>
+            </article>
+        {% empty %}
+            <p class="poll-muted">No templates yet. Tick “Also save a copy as a template” when writing a question, or make one here.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

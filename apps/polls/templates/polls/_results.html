@@ -1,0 +1,31 @@
+<div class="poll-results">
+    <p class="poll-results-total">{{ results.total }} vote{{ results.total|pluralize }}</p>
+    {% if results.options %}
+        {% for o in results.options %}
+            <div class="poll-bar">
+                <div class="poll-bar-label"><span>{{ o.label }}</span><span>{{ o.count }} · {{ o.pct }}%</span></div>
+                <div class="poll-bar-track"><div class="poll-bar-fill" style="width: {{ o.pct }}%"></div></div>
+                {% if o.voters %}<p class="poll-voters">{{ o.voters|join:", " }}</p>{% endif %}
+            </div>
+        {% endfor %}
+    {% elif results.rows %}
+        {% for row in results.rows %}
+            <div class="poll-result-row">
+                <h3>{{ row.label }}</h3>
+                {% for o in row.options %}
+                    <div class="poll-bar">
+                        <div class="poll-bar-label"><span>{{ o.label }}</span><span>{{ o.count }} · {{ o.pct }}%</span></div>
+                        <div class="poll-bar-track"><div class="poll-bar-fill" style="width: {{ o.pct }}%"></div></div>
+                        {% if o.voters %}<p class="poll-voters">{{ o.voters|join:", " }}</p>{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% elif results.texts %}
+        <ul class="poll-texts">
+            {% for t in results.texts %}<li>{{ t.text }}{% if t.by %} <span class="poll-voters">({{ t.by }})</span>{% endif %}</li>{% endfor %}
+        </ul>
+    {% else %}
+        <p class="poll-muted">No answers.</p>
+    {% endif %}
+</div>

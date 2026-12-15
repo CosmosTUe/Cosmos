@@ -1,0 +1,12 @@
+{% extends "subpage.html" %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page poll-narrow">
+        <header class="page-header">
+            <h1>{{ room.name }}</h1>
+            <p>This voting room is not open right now. It opens when the meeting starts.</p>
+        </header>
+    </div>
+{% endblock %}

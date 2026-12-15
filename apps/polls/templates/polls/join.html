@@ -1,0 +1,20 @@
+{% extends "subpage.html" %}
+
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page poll-narrow">
+        <header class="page-header">
+            <h1>{{ room.name }}</h1>
+            <p>Type the six-digit code shown on the screen in the room.</p>
+        </header>
+        {% include "polls/_messages.html" %}
+        <form method="post" class="poll-card poll-join">
+            {% csrf_token %}
+            <label for="code" class="poll-label">Code</label>
+            <input id="code" name="code" class="form-control poll-code-input" inputmode="numeric" autocomplete="one-time-code"
+                   pattern="[0-9 ]*" maxlength="7" required autofocus>
+            <button class="btn btn-primary" type="submit">Join</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "subpage.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if room %}Edit room{% else %}New voting room{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page poll-narrow">
+        <header class="page-header">
+            <h1>{% if room %}Edit room{% else %}New voting room{% endif %}</h1>
+            <p>One room per meeting. Members join it by scanning the QR code on the projector.</p>
+        </header>
+        <form method="post" class="poll-card">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="poll-control-actions">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-secondary" href="{% if room %}{% url 'polls:control' room.slug %}{% else %}{% url 'polls:index' %}{% endif %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

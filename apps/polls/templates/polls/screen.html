@@ -1,0 +1,50 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ room.name }} · Voting</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'cosmos/css/core.css' %}">
+    <link rel="stylesheet" href="{% static 'cosmos_polls/css/polls.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+</head>
+<body class="poll-screen-body">
+    <div id="poll-screen" data-join-url="{{ join_url }}">
+        {% include "polls/_screen.html" %}
+    </div>
+    <script>
+        (function () {
+            var root = document.getElementById("poll-screen");
+            var url = "{% url 'polls:screen_fragment' room.slug %}";
+            function drawQr() {
+                var box = document.getElementById("poll-qr");
+                if (!box || box.dataset.drawn || typeof qrcode === "undefined") return;
+                var qr = qrcode(0, "M");
+                qr.addData(root.dataset.joinUrl);
+                qr.make();
+                box.innerHTML = qr.createSvgTag({cellSize: 8, margin: 0, scalable: true});
+                box.dataset.drawn = "1";
+            }
+            function tick() {
+                var left = document.getElementById("poll-code-left");
+                if (left && +left.textContent > 0) left.textContent = +left.textContent - 1;
+            }
+            function refresh() {
+                fetch(url, {credentials: "same-origin"}).then(function (r) { return r.text(); }).then(function (html) {
+                    var qr = document.getElementById("poll-qr");
+                    var svg = qr && qr.innerHTML;
+                    root.innerHTML = html;
+                    var fresh = document.getElementById("poll-qr");
+                    if (fresh && svg) { fresh.innerHTML = svg; fresh.dataset.drawn = "1"; }
+                    drawQr();
+                }).catch(function () {});
+            }
+            drawQr();
+            setInterval(tick, 1000);
+            setInterval(refresh, 2000);
+        })();
+    </script>
+</body>
+</html>

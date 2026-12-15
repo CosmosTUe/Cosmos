@@ -1,0 +1,34 @@
+{% extends "subpage.html" %}
+
+{% block title %}Voting{% endblock %}
+
+{% block content %}
+    <div class="container poll-page">
+        <header class="page-header">
+            <h1>Voting</h1>
+            <p>Votes at GMMs happen here. Scan the code on the screen in the room to join.</p>
+        </header>
+        {% if rooms %}
+            <ul class="poll-room-list">
+                {% for room in rooms %}
+                    <li>
+                        <a href="{% url 'polls:room' room.slug %}">{{ room.name }}</a>
+                        {% if can_manage %}
+                            <span class="poll-room-meta">{% if room.is_open %}Open{% else %}Closed{% endif %}</span>
+                            <a href="{% url 'polls:control' room.slug %}">Control</a>
+                            <a href="{% url 'polls:screen' room.slug %}" target="_blank" rel="noopener">Projector</a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="poll-muted">No voting rooms are open right now.</p>
+        {% endif %}
+        {% if can_manage %}
+            <p class="poll-control-actions">
+                <a class="btn btn-primary" href="{% url 'polls:room_new' %}">New voting room</a>
+                <a class="btn btn-secondary" href="{% url 'polls:templates' %}">Question templates</a>
+            </p>
+        {% endif %}
+    </div>
+{% endblock %}

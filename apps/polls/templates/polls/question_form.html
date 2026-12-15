@@ -1,0 +1,50 @@
+{% extends "subpage.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if question %}Edit question{% else %}New question{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page poll-narrow">
+        <header class="page-header">
+            <h1>{% if question %}Edit question{% elif room %}New question{% else %}New template{% endif %}</h1>
+            <p>{% if room %}For {{ room.name }}.{% else %}Templates can be added to any room from its control page.{% endif %}</p>
+        </header>
+        {% include "polls/_messages.html" %}
+        <form method="post" class="poll-card poll-editor" id="question-form">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="poll-control-actions">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-secondary" href="{% if room %}{% url 'polls:control' room.slug %}{% else %}{% url 'polls:templates' %}{% endif %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        (function () {
+            var kind = document.getElementById("id_kind");
+            var show = {
+                options: ["single", "multiple", "grid"],
+                rows: ["grid"],
+                min_choices: ["multiple"],
+                max_choices: ["multiple"],
+                grid_rows_required: ["grid"],
+                grid_column_limit: ["grid"]
+            };
+            var optionHelp = {
+                single: "One per line, e.g. Yes / No / Abstain.",
+                multiple: "One per line. Voters can tick several.",
+                grid: "The choices for every row, one per line, e.g. Yes / No / Abstain, or the positions."
+            };
+            function update() {
+                Object.keys(show).forEach(function (name) {
+                    var field = document.getElementById("div_id_" + name);
+                    if (field) field.hidden = show[name].indexOf(kind.value) === -1;
+                });
+                var help = document.querySelector("#div_id_options .form-text");
+                if (help && optionHelp[kind.value]) help.textContent = optionHelp[kind.value];
+            }
+            kind.addEventListener("change", update);
+            update();
+        })();
+    </script>
+{% endblock %}

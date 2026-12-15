@@ -1,0 +1,47 @@
+{% with prefix=ballot.member.pk %}
+{% if question.kind == "single" %}
+    <fieldset class="poll-options">
+        <legend class="visually-hidden">{{ question.title }}</legend>
+        {% for option in question.options %}
+            <label class="poll-option">
+                <input type="radio" name="choice" value="{{ option }}" required>
+                <span>{{ option }}</span>
+            </label>
+        {% endfor %}
+    </fieldset>
+{% elif question.kind == "multiple" %}
+    <fieldset class="poll-options">
+        <legend class="poll-hint">
+            {% if question.min_choices and question.max_choices %}Pick {{ question.min_choices }} to {{ question.max_choices }}.
+            {% elif question.max_choices %}Pick up to {{ question.max_choices }}.
+            {% elif question.min_choices %}Pick at least {{ question.min_choices }}.
+            {% else %}Pick all that you agree with.{% endif %}
+        </legend>
+        {% for option in question.options %}
+            <label class="poll-option">
+                <input type="checkbox" name="choice" value="{{ option }}">
+                <span>{{ option }}</span>
+            </label>
+        {% endfor %}
+    </fieldset>
+{% elif question.kind == "grid" %}
+    {% if question.grid_column_limit %}
+        <p class="poll-hint">Each option can be given {% if question.grid_column_limit == 1 %}only once{% else %}at most {{ question.grid_column_limit }} times{% endif %}.</p>
+    {% endif %}
+    <div class="poll-grid"{% if question.grid_column_limit %} data-column-limit="{{ question.grid_column_limit }}"{% endif %}>
+        {% for row in question.rows %}
+            <div class="poll-grid-row">
+                <label class="poll-grid-label" for="row-{{ prefix }}-{{ forloop.counter0 }}">{{ row }}</label>
+                <select class="form-select" id="row-{{ prefix }}-{{ forloop.counter0 }}" name="row-{{ forloop.counter0 }}"
+                        {% if question.grid_rows_required %}required{% endif %}>
+                    <option value="">Choose…</option>
+                    {% for option in question.options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+                </select>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <label class="visually-hidden" for="text-{{ prefix }}">Your answer</label>
+    <textarea class="form-control" id="text-{{ prefix }}" name="text" rows="3" maxlength="2000" required></textarea>
+{% endif %}
+{% endwith %}

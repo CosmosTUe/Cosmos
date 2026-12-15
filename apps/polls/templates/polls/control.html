@@ -1,0 +1,102 @@
+{% extends "subpage.html" %}
+
+{% block title %}Control · {{ room.name }}{% endblock %}
+
+{% block content %}
+    <div class="container poll-page">
+        <header class="page-header">
+            <h1>{{ room.name }}</h1>
+            <p>Run the vote from here. Members join at <a href="{{ join_url }}">{{ join_url }}</a>.</p>
+        </header>
+        {% include "polls/_messages.html" %}
+
+        <div class="poll-toolbar">
+            <form method="post" action="{% url 'polls:control_action' room.slug %}">
+                {% csrf_token %}
+                {% if room.is_open %}
+                    <button class="btn btn-secondary" name="action" value="close_room">Close room</button>
+                {% else %}
+                    <button class="btn btn-primary" name="action" value="open_room">Open room</button>
+                {% endif %}
+            </form>
+            <a class="btn btn-secondary" href="{% url 'polls:screen' room.slug %}" target="_blank" rel="noopener">Open projector screen</a>
+            <a class="btn btn-primary" href="{% url 'polls:question_new' room.slug %}">New question</a>
+            <a class="btn btn-secondary" href="{% url 'polls:export' room.slug %}">Export CSV</a>
+            <a class="btn btn-secondary" href="{% url 'polls:room_edit' room.slug %}">Room settings</a>
+            <a class="btn btn-secondary" href="{% url 'admin:polls_room_change' room.pk %}#proxies-group">Proxies</a>
+            {% if templates %}
+                <form method="post" action="{% url 'polls:control_action' room.slug %}" class="poll-template-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="from_template">
+                    <label class="visually-hidden" for="template">Template</label>
+                    <select class="form-select" id="template" name="template">
+                        {% for t in templates %}<option value="{{ t.pk }}">{{ t.title }}</option>{% endfor %}
+                    </select>
+                    <button class="btn btn-secondary">Add from template</button>
+                </form>
+            {% endif %}
+            <a class="btn btn-secondary" href="{% url 'polls:templates' %}">Manage templates</a>
+        </div>
+        <p class="poll-muted">Room is <strong>{% if room.is_open %}open{% else %}closed{% endif %}</strong>.
+            {% if room.require_code %}Members need the code on the projector screen to join.{% endif %}
+            {{ room.proxies.count }} prox{{ room.proxies.count|pluralize:"y,ies" }} registered.</p>
+
+        {% for row in rows %}
+            {% with q=row.q %}
+            <article class="poll-card poll-control-question{% if room.current_question_id == q.pk %} is-current{% endif %}">
+                <div class="poll-control-head">
+                    <div>
+                        <h2 class="poll-question-title">{{ q.title }}</h2>
+                        <p class="poll-muted">{{ q.get_kind_display }} · {% if q.anonymous %}anonymous{% else %}named{% endif %} ·
+                            <strong>{{ q.get_state_display }}</strong>{% if q.results_revealed %} · results shown{% endif %}
+                            {% if room.current_question_id == q.pk %} · on screen{% endif %}</p>
+                    </div>
+                    <p class="poll-count"><span data-count="{{ q.pk }}">{{ row.ballots }}</span> vote{{ row.ballots|pluralize }}</p>
+                </div>
+                <form method="post" action="{% url 'polls:control_action' room.slug %}" class="poll-control-actions">
+                    {% csrf_token %}
+                    <input type="hidden" name="question" value="{{ q.pk }}">
+                    {% if q.state == "draft" %}
+                        <button class="btn btn-primary" name="action" value="start">Start voting</button>
+                        <button class="btn btn-secondary" name="action" value="show">Show on screen</button>
+                    {% elif q.state == "open" %}
+                        <button class="btn btn-primary" name="action" value="close">Close voting</button>
+                    {% else %}
+                        {% if q.results_revealed %}
+                            <button class="btn btn-secondary" name="action" value="hide">Hide results</button>
+                        {% else %}
+                            <button class="btn btn-primary" name="action" value="reveal">Show results</button>
+                        {% endif %}
+                    {% endif %}
+                    {% if q.state == "draft" %}
+                        <a class="btn btn-secondary" href="{% url 'polls:question_edit' room.slug q.pk %}">Edit</a>
+                        {% if not row.ballots %}<button class="btn btn-secondary" name="action" value="delete" onclick="return confirm('Delete this question?')">Delete</button>{% endif %}
+                    {% endif %}
+                    <button class="btn btn-secondary poll-move" name="action" value="up" aria-label="Move up" title="Move up">↑</button>
+                    <button class="btn btn-secondary poll-move" name="action" value="down" aria-label="Move down" title="Move down">↓</button>
+                </form>
+                {% if row.results %}
+                    <details class="poll-control-results" {% if not q.results_revealed %}open{% endif %}>
+                        <summary>Results{% if not q.results_revealed %} (only you can see these until you show them){% endif %}</summary>
+                        {% with results=row.results %}{% include "polls/_results.html" %}{% endwith %}
+                    </details>
+                {% endif %}
+            </article>
+            {% endwith %}
+        {% empty %}
+            <p class="poll-muted">No questions yet. Add one with “New question”, or from a template.</p>
+        {% endfor %}
+    </div>
+    <script>
+        setInterval(function () {
+            fetch("{% url 'polls:control_state' room.slug %}", {credentials: "same-origin"})
+                .then(function (r) { return r.json(); })
+                .then(function (counts) {
+                    Object.keys(counts).forEach(function (id) {
+                        var el = document.querySelector('[data-count="' + id + '"]');
+                        if (el) el.textContent = counts[id];
+                    });
+                }).catch(function () {});
+        }, 2000);
+    </script>
+{% endblock %}
